@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Warm off-white paper, deep charcoal ink, one muted indigo accent. */
+  --color-canvas: #f7f6f3;
+  --color-surface: #ffffff;
+  --color-ink: #22252b;
+  --color-ink-soft: #565c69;
+  --color-line: #e4e2dc;
+  --color-accent: #4c5b8c;
+  --color-accent-ink: #3d4a75;
+  --color-accent-soft: #edeff6;
+
+  --radius-card: 1.25rem;
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+
+  --animate-screen-in: screen-in 320ms ease-out both;
+
+  @keyframes screen-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* Nothing in this app scrolls sideways. */
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible, consistent focus for every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
